@@ -27,7 +27,7 @@ public class Main {
        String s;
        String[] message;
        String[] subs=null;
-       while((s = input_stream.readLine())!=null){
+       s = input_stream.readLine();
         if(s.isEmpty()){
           break;
       }
@@ -38,8 +38,8 @@ public class Main {
        out_stream.write("HTTP/1.1 404 Not Found\r\n\r\n");
       }else if(subs[1]== "/"){
         out_stream.write("HTTP/1.1 200 OK\r\n\r\n");
-      }
     }
+    
        out_stream.flush();
 
     }
