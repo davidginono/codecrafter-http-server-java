@@ -38,18 +38,14 @@ public class Main {
         String[] url = uri.split("\\/");
         String str = url[2]; 
         int l=url[2].length();
-      //     if(subs[1].equals("/") ){
-      //     System.out.println("This is the one"+subs[1]+s);
-      //     out_stream.write("HTTP/1.1 200 OK\r\n\r\n");
-      // }else {
-      //   out_stream.write("HTTP/1.1 404 Not Found\r\n\r\n");
-      // }
        out_stream.write("HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: "+l+"\r\n\r\n"+ str);
        out_stream.flush();
+        }else if(uri.equals("/")){
+          out_stream.write( "HTTP/1.1 200 OK\r\n\r\n");
         }else{
-          out_stream.write("HTTP/1.1 404 Not Found\r\n\r\n");
-          out_stream.flush();
-        }
+        out_stream.write("HTTP/1.1 404 Not Found\r\n\r\n");
+        out_stream.flush();
+      }
     }
 
        
