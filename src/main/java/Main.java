@@ -42,6 +42,7 @@ public class Main {
        out_stream.flush();
         }else if(uri.equals("/")){
           out_stream.write( "HTTP/1.1 200 OK\r\n\r\n");
+          out_stream.flush();
         }else{
         out_stream.write("HTTP/1.1 404 Not Found\r\n\r\n");
         out_stream.flush();
