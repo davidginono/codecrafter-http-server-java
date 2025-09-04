@@ -35,10 +35,11 @@ public class Main {
         subs=message[0].split(" ");
           if(subs[1].equals("/") ){
           System.out.println("This is the one"+subs[1]);
-       out_stream.write("HTTP/1.1 404 Not Found\r\n\r\n");
-      }else if(subs[1]== "/"){
-        out_stream.write("HTTP/1.1 200 OK\r\n\r\n");
-    }
+          out_stream.write("HTTP/1.1 200 OK\r\n\r\n");
+      }else {
+        out_stream.write("HTTP/1.1 404 Not Found\r\n\r\n");
+
+      }
     
        out_stream.flush();
 
