@@ -41,7 +41,7 @@ public class Main {
       // }else {
       //   out_stream.write("HTTP/1.1 404 Not Found\r\n\r\n");
       // }
-       out_stream.write("HTTP/1.1 200 OK\r\nContent-Type: text/plain/\r\nContent-Length: 3\r\n\r\n"+ str);
+       out_stream.write("HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: 3\r\n\r\n"+ str);
 
        out_stream.flush();
 
