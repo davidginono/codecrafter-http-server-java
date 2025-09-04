@@ -34,7 +34,8 @@ public class Main {
         message=s.split("\\\r\n");// reads "GET / HTTP/1.1\r\nHost: localhost:4221\r\n\r\n" uses '\r\n' as a nextline so be carefull
         subs=message[0].split(" ");
         String[] uri =subs[1].split("\\/");
-        String str = uri[uri.length-1];
+        if (uri[1].equals("echo")){
+        String str = uri[2];
         int l=str.length();
       //     if(subs[1].equals("/") ){
       //     System.out.println("This is the one"+subs[1]+s);
@@ -43,9 +44,11 @@ public class Main {
       //   out_stream.write("HTTP/1.1 404 Not Found\r\n\r\n");
       // }
        out_stream.write("HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: "+l+"\r\n\r\n"+ str);
-
        out_stream.flush();
-
+        }else{
+          out_stream.write("HTTP/1.1 404 Not Found\r\n\r\n");
+          out_stream.flush();
+        }
     }
 
        
