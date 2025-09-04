@@ -21,21 +21,25 @@ public class Main {
        // ensures that we don't run into 'Address already in use' errors
        serverSocket.setReuseAddress(true);
     while (true) {
-      
-    
        Socket clientSocket =serverSocket.accept(); // Wait for connection from client.
        BufferedReader input_stream = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
        PrintWriter out_stream = new PrintWriter(clientSocket.getOutputStream());
        String s;
+       String[] message;
+       String[] subs=null;
        while((s = input_stream.readLine())!=null){
-        
-          System.out.println(s);
-          if(s.isEmpty()){
-            break;
-        }
-       
-       out_stream.write("HTTP/1.1 200 OK\r\n\r\n");
+        if(s.isEmpty()){
+          break;
       }
+        message=s.split("\\\r\n");
+        subs=message[0].split(" ");
+          if(subs[1]!= "/"){
+          System.out.println(s);
+       out_stream.write("HTTP/1.1 404 Not Found\r\n\r\n");
+      }else{
+        out_stream.write("HTTP/1.1 200 OK\r\n\r\n");
+      }
+    }
        out_stream.flush();
 
     }
