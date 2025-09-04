@@ -34,7 +34,7 @@ public class Main {
         message=s.split("\\\r\n");
         subs=message[0].split(" ");
           if(subs[1]!= "/"){
-          System.out.println(s);
+          System.out.println("This is the one"+subs[1]);
        out_stream.write("HTTP/1.1 404 Not Found\r\n\r\n");
       }else if(subs[1]== "/"){
         out_stream.write("HTTP/1.1 200 OK\r\n\r\n");
