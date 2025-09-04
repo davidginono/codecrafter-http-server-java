@@ -34,7 +34,7 @@ public class Main {
         message=s.split("\\\r\n");// reads "GET / HTTP/1.1\r\nHost: localhost:4221\r\n\r\n" uses '\r\n' as a nextline so be carefull
         subs=message[0].split(" ");
         String[] uri =subs[1].split("\\/");
-        String str = uri[1];
+        String str = uri[uri.length-1];
         int l=str.length();
       //     if(subs[1].equals("/") ){
       //     System.out.println("This is the one"+subs[1]+s);
