@@ -10,84 +10,85 @@ import java.net.Socket;
 
 public class Main {
   public static void main(String[] args) {
-    // You can use print statements as follows for debugging, they'll be visible when running tests.
+    // You can use print statements as follows for debugging, they'll be visible
+    // when running tests.
     System.out.println("Logs from your program will appear here!");
 
     // Uncomment this block to pass the first stage
     //
     try {
-       ServerSocket serverSocket = new ServerSocket(4221);
-       // Since the tester restarts your program quite often, setting SO_REUSEADDR
-       // ensures that we don't run into 'Address already in use' errors
-       serverSocket.setReuseAddress(true);
-    while (true) {
-       Socket clientSocket =serverSocket.accept(); // Wait for connection from client.
+      ServerSocket serverSocket = new ServerSocket(4221);
+      // Since the tester restarts your program quite often, setting SO_REUSEADDR
+      // ensures that we don't run into 'Address already in use' errors
+      serverSocket.setReuseAddress(true);
+      while (true) {
+        Socket clientSocket = serverSocket.accept(); // Wait for connection from client.
 
-       Runnable request = ()-> {
+        Runnable request = () -> {
+
+          try {
+            BufferedReader input_stream = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
+            PrintWriter out_stream = new PrintWriter(clientSocket.getOutputStream());
+            String s;
+            String[] message;
+            String[] subs = null;
+
+            s = input_stream.readLine();
+            // System.out.println("After whileloop: "+s);
+            // if (s.isEmpty()) {
+            //   break;
+            // }
+            message = s.split("\\\r\n");// reads "GET / HTTP/1.1\r\nHost: localhost:4221\r\n\r\n" uses '\r\n' as a
+                                        // nextline so be carefull
+            subs = message[0].split(" ");
+            String uri = subs[1];
+            if (uri.startsWith("/echo/")) 
+            {
+              String[] url = uri.split("\\/");
+              String str = url[2];
+              int l = url[2].length();
+              out_stream
+                  .write("HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: " + l + "\r\n\r\n" + str);
+              out_stream.flush();
+            } else if (uri.equals("/")) 
+            {
+              out_stream.write("HTTP/1.1 200 OK\r\n\r\n");
+              out_stream.flush();
+
+            } else if (uri.equals("/user-agent")) {
+              while ((s = input_stream.readLine()) != null) {
+                System.out.println("Check it out: " + s);
+                if (s.startsWith("User-Agent:")) {
+                  String[] arrStr = s.split(" ");
+                  String str = arrStr[1];
+                  int l = str.length();
+                  out_stream
+                      .write("HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: " + l + "\r\n\r\n" + str);
+                  out_stream.flush();
+                  break;
+                } else {
+                  continue;
+                }
+              }
+
+            } else {
+              out_stream.write("HTTP/1.1 404 Not Found\r\n\r\n");
+              out_stream.flush();
+            }
+          } catch (IOException e) {
+
+            e.printStackTrace();
+          }
+
+        };
+
+        new Thread(request).start();
         
-        try {
-          BufferedReader input_stream = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
-          PrintWriter out_stream;
-          out_stream = new PrintWriter(clientSocket.getOutputStream());
-          out_stream.write("HTTP/1.1 200 OK\r\n\r\n");
-          out_stream.flush();
-        } catch (IOException e) {
-          
-          e.printStackTrace();
-        }
-       
-       };
 
-       new Thread(request).start();;
-
-    //    BufferedReader input_stream = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
-    //    PrintWriter out_stream = new PrintWriter(clientSocket.getOutputStream());
-    //    String s;
-    //    String[] message;
-    //    String[] subs=null;
-
-    //    s=input_stream.readLine();
-    //    //System.out.println("After whileloop: "+s);
-    //     if(s.isEmpty()){
-    //       break;
-    //   }
-    //    message=s.split("\\\r\n");// reads "GET / HTTP/1.1\r\nHost: localhost:4221\r\n\r\n" uses '\r\n' as a nextline so be carefull
-    //    subs=message[0].split(" ");
-    //    String uri =subs[1];
-    //    if (uri.startsWith("/echo/")){
-    //    String[] url = uri.split("\\/");
-    //    String str = url[2]; 
-    //    int l=url[2].length();
-    //   out_stream.write("HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: "+l+"\r\n\r\n"+ str);
-    //   out_stream.flush();
-    //    }else if(uri.equals("/")){
-    //      out_stream.write( "HTTP/1.1 200 OK\r\n\r\n");
-    //      out_stream.flush();
-    //    }else if(uri.equals("/user-agent")){
-    //     while((s = input_stream.readLine())!=null){
-    //       System.out.println("Check it out: "+s);
-    //           if(s.startsWith("User-Agent:")){
-    //             String[] arrStr = s.split(" ");
-    //             String str = arrStr[1];
-    //             int l = str.length();
-    //             out_stream.write("HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: "+l+"\r\n\r\n"+ str);
-    //             out_stream.flush();
-    //             break;
-    //           }else{continue;}
-    //      }
-       
-    //  }else{
-    //  out_stream.write("HTTP/1.1 404 Not Found\r\n\r\n");
-    //  out_stream.flush();
-    // }
-       
-       
-        
-    }
-
-       
-     } catch (IOException e) {
-       System.out.println("IOException: " + e.getMessage());
       }
+
+    } catch (IOException e) {
+      System.out.println("IOException: " + e.getMessage());
+    }
   }
 }
