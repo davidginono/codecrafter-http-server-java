@@ -9,6 +9,10 @@ import java.io.PrintStream;
 import java.io.PrintWriter;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.net.http.HttpRequest;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Scanner;
 
 public class Main {
@@ -26,6 +30,7 @@ public class Main {
       serverSocket.setReuseAddress(true);
       while (true) {
         Socket clientSocket = serverSocket.accept(); // Wait for connection from client.
+      
 
         Runnable request = () -> {
 
@@ -109,9 +114,10 @@ public class Main {
                 System.out.println("The args value " + args[1] + " file name " + fname);
                 File file = new File(args[1], fname);
                 if(file.createNewFile()){
-                  FileWriter fw =new FileWriter(fname);
-                  fw.write(message[5]);
-                  fw.close();
+
+                  Path path= Paths.get(file.getPath());
+                  while ((s=input_stream.readLine()).equals(null)) ;
+                  Files.write(path, s.getBytes());
                   out_stream.write("HTTP/1.1 201 Created\r\n\r\n");
                   out_stream.flush();
                 }
