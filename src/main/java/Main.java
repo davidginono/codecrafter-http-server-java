@@ -52,11 +52,10 @@ public class Main {
               out_stream
                   .write("HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: " + l + "\r\n\r\n" + str);
               out_stream.flush();
-            } else if(uri.equals("/files/")){
-              System.out.println("The args value"+args[0]+ "file name"+ fname);
-
+            } else if(uri.startsWith("/files/")){
               String[] url = uri.split("\\/");
               String fname = url[2];
+              System.out.println("The args value"+args[0]+ "file name"+ fname);
               //int l = url[2].length();
               String data=null;
               File file =new File(args[1], fname);
