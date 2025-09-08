@@ -23,8 +23,8 @@ public class Main {
 
     // Uncomment this block to pass the first stage
     //
-    try {
-      ServerSocket serverSocket = new ServerSocket(4221);
+    try (ServerSocket serverSocket = new ServerSocket(4221)){
+      
       // Since the tester restarts your program quite often, setting SO_REUSEADDR
       // ensures that we don't run into 'Address already in use' errors
       serverSocket.setReuseAddress(true);
@@ -78,6 +78,7 @@ public class Main {
                       .write("HTTP/1.1 200 OK\r\nContent-Type: application/octet-stream\r\nContent-Length: " + l
                           + "\r\n\r\n" + data);
                   out_stream.flush();
+                  reader.close();
                 } else {
                   out_stream.write("HTTP/1.1 404 Not Found\r\n\r\n");
                   out_stream.flush();
@@ -122,7 +123,8 @@ public class Main {
                     if (s.toLowerCase().startsWith("content-length:")) {
                       contentLength = Integer.parseInt(s.split(":")[1].trim());
                   }
-                    System.out.println("look at dis..."+s);;
+                    System.out.println("look at dis..."+s);
+
                   }
                   s=input_stream.readLine();
                   // char[] body = new char[contentLength];
