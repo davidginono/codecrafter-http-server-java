@@ -1,5 +1,6 @@
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
@@ -7,6 +8,7 @@ import java.io.PrintStream;
 import java.io.PrintWriter;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.util.Scanner;
 
 public class Main {
   public static void main(String[] args) {
@@ -50,7 +52,27 @@ public class Main {
               out_stream
                   .write("HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: " + l + "\r\n\r\n" + str);
               out_stream.flush();
-            } else if (uri.equals("/")) 
+            } else if(uri.equals("/files/")){
+              String[] url = uri.split("\\/");
+              String fname = url[2];
+              //int l = url[2].length();
+              String data=null;
+              File file =new File(args[1], fname);
+              if(file.exists()){
+                Scanner reader = new Scanner(file);
+                while (reader.hasNext()) {
+                  data= reader.nextLine();
+                }
+                int l = data.length();
+              
+              out_stream
+                  .write("HTTP/1.1 200 OK\r\nContent-Type: application/octet-stream\r\nContent-Length: " + l + "\r\n\r\n" + data);
+              out_stream.flush();
+              }else{
+              out_stream.write("HTTP/1.1 404 Not Found\r\n\r\n");
+              out_stream.flush();
+              }
+            }else if (uri.equals("/")) 
             {
               out_stream.write("HTTP/1.1 200 OK\r\n\r\n");
               out_stream.flush();
