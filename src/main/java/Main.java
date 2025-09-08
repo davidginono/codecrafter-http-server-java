@@ -120,25 +120,23 @@ public class Main {
 
                   
                   while(!((s=input_stream.readLine()).isEmpty())){
-                     if (s.toLowerCase().startsWith("content-length:")) {
-                       contentLength = Integer.parseInt(s.split(":")[1].trim());
-                   }
+                  //    if (s.toLowerCase().startsWith("content-length:")) {
+                  //      contentLength = Integer.parseInt(s.split(":")[1].trim());
+                  //  }
                     //System.out.println("look at dis..."+s);
 
                   }
-                char[] body = new char[contentLength];
-                input_stream.read(body, 0, contentLength);
-                  try (
-                    FileWriter writer = new FileWriter(file)) {
-                      writer.write(new String(body));
+                  s=input_stream.readLine();
+                // char[] body = new char[contentLength];
+                // input_stream.read(body, 0, contentLength);
+                  
+                FileWriter writer = new FileWriter(file);
+                writer.write(s);
                      
-                      } catch (Exception e) {
-                        System.out.println(e.getMessage());
-                    // TODO: handle exception
-                  }
+                     
                   out_stream.write("HTTP/1.1 201 Created\r\n\r\n");
                   out_stream.flush();
-                  System.out.println("The next read  "+ body);
+                  System.out.println("The next read  "+ s);
 
                 }
               }
