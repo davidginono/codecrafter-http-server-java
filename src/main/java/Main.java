@@ -116,7 +116,7 @@ public class Main {
                 if(file.createNewFile()){
 
                   Path path= Paths.get(file.getPath());
-                  while ((s=input_stream.readLine()).equals(null)) ;
+                  while ((s=input_stream.readLine())!=null);
                   Files.write(path, s.getBytes());
                   out_stream.write("HTTP/1.1 201 Created\r\n\r\n");
                   out_stream.flush();
