@@ -55,7 +55,7 @@ public class Main {
             } else if(uri.startsWith("/files/")){
               String[] url = uri.split("\\/");
               String fname = url[2];
-              System.out.println("The args value"+args[0]+ "file name"+ fname);
+              System.out.println("The args value"+args[1]+ "file name"+ fname);
               //int l = url[2].length();
               String data=null;
               File file =new File(args[1], fname);
