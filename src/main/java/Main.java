@@ -113,11 +113,10 @@ public class Main {
                 String fname = url[2];
                 System.out.println("The args value " + args[1] + " file name " + fname);
                 File file = new File(args[1], fname);
-                Scanner sc = new Scanner(input_stream);
                 if(file.createNewFile()){
 
                   Path path= Paths.get(file.getPath());
-                  while (sc.hasNext()){
+                  for(int i=0; i<=6;i++){
                     s=input_stream.readLine();
                     System.out.println("look at dis..."+s);;
                   }
