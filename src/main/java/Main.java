@@ -116,8 +116,8 @@ public class Main {
                 if(file.createNewFile()){
 
                   Path path= Paths.get(file.getPath());
-                  for(int i=0; i<=6;i++){
-                    s=input_stream.readLine();
+                  while((s=input_stream.readLine()).isBlank()){
+                    
                     System.out.println("look at dis..."+s);;
                   }
                   Files.write(path, s.getBytes());
