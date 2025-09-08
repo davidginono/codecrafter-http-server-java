@@ -110,7 +110,7 @@ public class Main {
                 File file = new File(args[1], fname);
                 if(file.createNewFile()){
                   FileWriter fw =new FileWriter(fname);
-                  fw.write(message[6]);
+                  fw.write(message[5]);
                   fw.close();
                   out_stream.write("HTTP/1.1 201 Created\r\n\r\n");
                   out_stream.flush();
