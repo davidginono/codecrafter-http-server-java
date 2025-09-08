@@ -1,6 +1,7 @@
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
@@ -38,65 +39,83 @@ public class Main {
             s = input_stream.readLine();
             // System.out.println("After whileloop: "+s);
             // if (s.isEmpty()) {
-            //   break;
+            // break;
             // }
             message = s.split("\\\r\n");// reads "GET / HTTP/1.1\r\nHost: localhost:4221\r\n\r\n" uses '\r\n' as a
                                         // nextline so be carefull
-            subs = message[0].split(" ");
+            subs = message[0].split(" ");// reads GET / HTTP/1.1
             String uri = subs[1];
-            if (uri.startsWith("/echo/")) 
-            {
-              String[] url = uri.split("\\/");
-              String str = url[2];
-              int l = url[2].length();
-              out_stream
-                  .write("HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: " + l + "\r\n\r\n" + str);
-              out_stream.flush();
-            } else if(uri.startsWith("/files/")){
-              String[] url = uri.split("\\/");
-              String fname = url[2];
-              System.out.println("The args value"+args[1]+ "file name"+ fname);
-              //int l = url[2].length();
-              String data=null;
-              File file =new File(args[1], fname);
-              if(file.exists()){
-                Scanner reader = new Scanner(file);
-                while (reader.hasNext()) {
-                  data= reader.nextLine();
-                }
-                int l = data.length();
-              
-              out_stream
-                  .write("HTTP/1.1 200 OK\r\nContent-Type: application/octet-stream\r\nContent-Length: " + l + "\r\n\r\n" + data);
-              out_stream.flush();
-              }else{
-              out_stream.write("HTTP/1.1 404 Not Found\r\n\r\n");
-              out_stream.flush();
-              }
-            }else if (uri.equals("/")) 
-            {
-              out_stream.write("HTTP/1.1 200 OK\r\n\r\n");
-              out_stream.flush();
+            if (subs[0].equals("GET")) {
+              if (uri.startsWith("/echo/")) {
+                String[] url = uri.split("\\/");
+                String str = url[2];
+                int l = url[2].length();
+                out_stream
+                    .write("HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: " + l + "\r\n\r\n" + str);
+                out_stream.flush();
+              } else if (uri.startsWith("/files/")) {
+                String[] url = uri.split("\\/");
+                String fname = url[2];
+                System.out.println("The args value " + args[1] + " file name " + fname);
 
-            } else if (uri.equals("/user-agent")) {
-              while ((s = input_stream.readLine()) != null) {
-                System.out.println("Check it out: " + s);
-                if (s.startsWith("User-Agent:")) {
-                  String[] arrStr = s.split(" ");
-                  String str = arrStr[1];
-                  int l = str.length();
+                // int l = url[2].length();
+                String data = null;
+                File file = new File(args[1], fname);
+
+                if (file.exists()) {
+                  Scanner reader = new Scanner(file);
+                  while (reader.hasNext()) {
+                    data = reader.nextLine();
+                  }
+                  int l = data.length();
+
                   out_stream
-                      .write("HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: " + l + "\r\n\r\n" + str);
+                      .write("HTTP/1.1 200 OK\r\nContent-Type: application/octet-stream\r\nContent-Length: " + l
+                          + "\r\n\r\n" + data);
                   out_stream.flush();
-                  break;
                 } else {
-                  continue;
+                  out_stream.write("HTTP/1.1 404 Not Found\r\n\r\n");
+                  out_stream.flush();
+                }
+              } else if (uri.equals("/")) {
+                out_stream.write("HTTP/1.1 200 OK\r\n\r\n");
+                out_stream.flush();
+
+              } else if (uri.equals("/user-agent")) {
+                while ((s = input_stream.readLine()) != null) {
+                  System.out.println("Check it out: " + s);
+                  if (s.startsWith("User-Agent:")) {
+                    String[] arrStr = s.split(" ");
+                    String str = arrStr[1];
+                    int l = str.length();
+                    out_stream
+                        .write(
+                            "HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: " + l + "\r\n\r\n" + str);
+                    out_stream.flush();
+                    break;
+                  } else {
+                    continue;
+                  }
+                }
+
+              } else {
+                out_stream.write("HTTP/1.1 404 Not Found\r\n\r\n");
+                out_stream.flush();
+              }
+            } else if (subs[0].equals("POST")) {
+              if (uri.startsWith("/files/")) {
+                String[] url = uri.split("\\/");
+                String fname = url[2];
+                System.out.println("The args value " + args[1] + " file name " + fname);
+                File file = new File(args[1], fname);
+                if(file.createNewFile()){
+                  FileWriter fw =new FileWriter(fname);
+                  fw.write(message[6]);
+                  fw.close();
+                  out_stream.write("HTTP/1.1 201 Created\r\n\r\n");
+                  out_stream.flush();
                 }
               }
-
-            } else {
-              out_stream.write("HTTP/1.1 404 Not Found\r\n\r\n");
-              out_stream.flush();
             }
           } catch (IOException e) {
 
@@ -106,7 +125,6 @@ public class Main {
         };
 
         new Thread(request).start();
-        
 
       }
 
