@@ -130,7 +130,7 @@ public class Main {
                 input_stream.read(body, 0, contentLength);
                   try (
                     FileWriter writer = new FileWriter(file)) {
-                      writer.write(s);
+                      writer.write(new String(body));
                      
                       } catch (Exception e) {
                         System.out.println(e.getMessage());
@@ -138,7 +138,7 @@ public class Main {
                   }
                   out_stream.write("HTTP/1.1 201 Created\r\n\r\n");
                   out_stream.flush();
-                  System.out.println("The next read  "+ s);
+                  System.out.println("The next read  "+ body);
 
                 }
               }
