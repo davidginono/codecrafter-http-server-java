@@ -53,12 +53,13 @@ public class Main {
                   .write("HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: " + l + "\r\n\r\n" + str);
               out_stream.flush();
             } else if(uri.equals("/files/")){
+              System.out.println("The args value"+args[0]+ "file name"+ fname);
+
               String[] url = uri.split("\\/");
               String fname = url[2];
               //int l = url[2].length();
               String data=null;
-              File file =new File(args[0], fname);
-              System.out.println("The args value"+args[0]+ "file name"+ fname);
+              File file =new File(args[1], fname);
               if(file.exists()){
                 Scanner reader = new Scanner(file);
                 while (reader.hasNext()) {
