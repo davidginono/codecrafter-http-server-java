@@ -120,19 +120,20 @@ public class Main {
 
                   Path path= Paths.get(file.getPath());
                   while(!((s=input_stream.readLine()).isEmpty())){
-                    if (s.toLowerCase().startsWith("content-length:")) {
-                      contentLength = Integer.parseInt(s.split(":")[1].trim());
-                  }
+                  //   if (s.toLowerCase().startsWith("content-length:")) {
+                  //     contentLength = Integer.parseInt(s.split(":")[1].trim());
+                  // }
                     System.out.println("look at dis..."+s);
 
                   }
                   s=input_stream.readLine();
                   // char[] body = new char[contentLength];
                   // input_stream.read(body, 0, contentLength);
-                  System.out.println("The next read  "+ s);
-                  //Files.write(path, new String(body).getBytes());
+                  Files.write(path, s.getBytes());
                   out_stream.write("HTTP/1.1 201 Created\r\n\r\n");
                   out_stream.flush();
+                  System.out.println("The next read  "+ s);
+
                 }
               }
             }
