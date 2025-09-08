@@ -57,7 +57,7 @@ public class Main {
               String fname = url[2];
               //int l = url[2].length();
               String data=null;
-              File file =new File("tmp", fname);
+              File file =new File(args[0], fname);
               if(file.exists()){
                 Scanner reader = new Scanner(file);
                 while (reader.hasNext()) {
