@@ -55,7 +55,7 @@ public class Main {
               if (uri.startsWith("/echo/")) {
                 while(true){
                   if((s=input_stream.readLine()).startsWith("Accept-Encoding")){
-                    comp=s.split("");
+                    comp=s.split(" ");
                     break;
                   }
                 }
