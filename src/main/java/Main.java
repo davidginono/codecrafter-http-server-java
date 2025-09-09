@@ -62,7 +62,8 @@ public class Main {
                 String[] url = uri.split("\\/");
                 String str = url[2];
                 int l = url[2].length();
-                System.out.println("Cheking.."+comp[0]+"  "+comp[1]);
+                //System.out.println("Cheking.."+comp[0]+"  "+comp[1]);
+              if(comp !=null){
                 if(comp[1].equals("gzip")){
                   out_stream
                     .write("HTTP/1.1 200 OK\r\nContent-Encoding: "+comp[1]+"\r\nContent-Type: text/plain\r\nContent-Length: " + l + "\r\n\r\n" + str);
@@ -72,6 +73,11 @@ public class Main {
                     .write("HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: " + l + "\r\n\r\n" + str);
                   out_stream.flush();
                 }
+              }else{
+                out_stream
+                    .write("HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: " + l + "\r\n\r\n" + str);
+                  out_stream.flush();
+              }
 
               } else if (uri.startsWith("/files/")) {
                 String[] url = uri.split("\\/");
