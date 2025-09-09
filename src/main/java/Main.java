@@ -52,7 +52,7 @@ public class Main {
             String uri = subs[1];
             if (subs[0].equals("GET")) {
               if (uri.startsWith("/echo/")) {
-                while (!((s = input_stream.readLine()).isEmpty())) {
+                while (!((s = input_stream.readLine()).equals(null))) {
 
                   if (s.startsWith("Accept-Encoding")) {
                     comp = s.split(" ");
@@ -63,7 +63,7 @@ public class Main {
                 String[] url = uri.split("\\/");
                 String str = url[2];
                 int l = url[2].length();
-               System.out.println("Cheking..");
+                System.out.println("Cheking..");
                 try {
                   if (comp != null) {
                     if (comp[1].equals("gzip")) {
