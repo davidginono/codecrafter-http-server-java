@@ -91,11 +91,16 @@ public class Main {
                         
                         String[] subarr = comp[i].split(" ");
                         if (subarr[1].equals("gzip")) {
-                          out_stream
-                              .write("HTTP/1.1 200 OK\r\nContent-Encoding: " + subarr[1]
-                                  + "\r\nContent-Type: text/plain\r\nContent-Length: " + l + "\r\n\r\n");
+                          PrintWriter outs = new PrintWriter(out, true, StandardCharsets.UTF_8);
+                          outs.print("HTTP/1.1 200 OK\r\n");
+                          outs.print("Content-Encoding: gzip\r\n");
+                          outs.print("Content-Type: text/plain\r\n");
+                          outs.print("Content-Length: " + compressed.length + "\r\n");
+                          outs.print("\r\n"); // End of headers
+                          outs.flush(); // Flushing the headers before writing the body
+                      
+                          // 3. Write the binary body directly to the raw OutputStream
                           out.write(compressed);
-                          out_stream.flush();
                           out.flush();
                         }
                       }
