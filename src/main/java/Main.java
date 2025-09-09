@@ -55,9 +55,12 @@ public class Main {
               if (subs[0].equals("GET")) {
                 if (uri.startsWith("/echo/")) {
                   while (!((s = input_stream.readLine()).isEmpty())) {
+                    if(s.startsWith("Connection: close")){
+                      keepAlive=false;
+                    }
                     if (s.startsWith("Accept-Encoding")) {
                       comp = s.split(", ");
-                      break;
+                      
                     }
                   }
 
@@ -83,6 +86,9 @@ public class Main {
 
                           PrintWriter outs = new PrintWriter(out, true, StandardCharsets.UTF_8);
                           outs.print("HTTP/1.1 200 OK\r\n");
+                          if(keepAlive==false){
+                            outs.print("Connection: close\r\n");
+                          }
                           outs.print("Content-Encoding: gzip\r\n");
                           outs.print("Content-Type: text/plain\r\n");
                           outs.print("Content-Length: " + compressed.length + "\r\n");
@@ -114,6 +120,9 @@ public class Main {
                           if (subarr[1].equals("gzip")) {
                             PrintWriter outs = new PrintWriter(out, true, StandardCharsets.UTF_8);
                             outs.print("HTTP/1.1 200 OK\r\n");
+                            if(keepAlive==false){
+                              outs.print("Connection: close\r\n");
+                            }
                             outs.print("Content-Encoding: gzip\r\n");
                             outs.print("Content-Type: text/plain\r\n");
                             outs.print("Content-Length: " + compressed.length + "\r\n");
@@ -136,14 +145,22 @@ public class Main {
 
                       if (!(comp[m].equals("gzip"))) {
                         out_stream
-                            .write(
-                                "HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\n\r\n");
+                            .write("HTTP/1.1 200 OK\r\n");
+                            if(keepAlive==false){
+                              out_stream.write("Connection: close\r\n");
+                            }   
+                        out_stream.write("Content-Type: text/plain\r\n\r\n");
                         out_stream.flush();
                       }
                     } else {
                       out_stream
                           .write(
-                              "HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: " + l + "\r\n\r\n" + str);
+                              "HTTP/1.1 200 OK\r\n");
+                              if(keepAlive==false){
+                                out_stream.write("Connection: close\r\n");
+                              }   
+                              out_stream.write("Content-Type: text/plain\r\n");
+                              out_stream.write("Content-Length: " + l + "\r\n\r\n" + str);
                       out_stream.flush();
                     }
                     if (s == null && s.isEmpty()) {
@@ -169,7 +186,12 @@ public class Main {
                   String[] url = uri.split("\\/");
                   String fname = url[2];
                   System.out.println("The args value " + args[1] + " file name " + fname);
-
+                  while (!((s = input_stream.readLine()).isEmpty())) {
+                    if(s.startsWith("Connection: close")){
+                      keepAlive=false;
+                      break;
+                    }
+                  }
                   // int l = url[2].length();
                   String data = null;
                   File file = new File(args[1], fname);
@@ -182,7 +204,11 @@ public class Main {
                     int l = data.length();
 
                     out_stream
-                        .write("HTTP/1.1 200 OK\r\nContent-Type: application/octet-stream\r\nContent-Length: " + l
+                        .write("HTTP/1.1 200 OK\r\n");
+                        if(keepAlive==false){
+                          out_stream.write("Connection: close\r\n");
+                        }   
+                        out_stream.write("Content-Type: application/octet-stream\r\nContent-Length: " + l
                             + "\r\n\r\n" + data);
                     out_stream.flush();
                     reader.close();
@@ -195,7 +221,17 @@ public class Main {
                       s=input_stream.readLine();
                     }
                 } else if (uri.equals("/")) {
-                  out_stream.write("HTTP/1.1 200 OK\r\n\r\n");
+                  while (!((s = input_stream.readLine()).isEmpty())) {
+                    if(s.startsWith("Connection: close")){
+                      keepAlive=false;
+                      break;
+                    }
+                  }
+                  out_stream.write("HTTP/1.1 200 OK\r\n");
+                  if(keepAlive==false){
+                    out_stream.write("Connection: close\r\n\r\n");
+                  }else{ out_stream.write("\r\n");
+                  }   
                   out_stream.flush();
                   //offset to next request
                   while(!(s==null)&&!(s.isEmpty())){
@@ -205,15 +241,24 @@ public class Main {
                   int l=0;
                   while ((s = input_stream.readLine()) != null) {
                     System.out.println("Check it out: " + s);
+                    if(s.startsWith("Connection: close")){
+                      keepAlive=false;
+                      
+                    }
                     if (s.startsWith("User-Agent:")) {
+                      
                       String[] arrStr = s.split(" ");
                       String str = arrStr[1];
                       l = str.length();
                       out_stream
                           .write(
-                              "HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: " + l + "\r\n\r\n" + str);
+                              "HTTP/1.1 200 OK\r\n");
+                              if(keepAlive==false){
+                                out_stream.write("Connection: close\r\n");
+                              }
+                      out_stream.write("Content-Type: text/plain\r\nContent-Length: " + l + "\r\n\r\n" + str);
                       out_stream.flush();
-                      break;
+                      
                     } else {
                       continue;
                     }
@@ -243,6 +288,12 @@ public class Main {
                   if (file.createNewFile()) {
 
                     while (!((s = input_stream.readLine()).isEmpty())) {
+                    
+                      
+                        if(s.startsWith("Connection: close")){
+                          keepAlive=false;
+                        }
+                        
                       if (s.toLowerCase().startsWith("content-length:")) {
                         contentLength = Integer.parseInt(s.split(":")[1].trim());
                       }
@@ -255,7 +306,10 @@ public class Main {
                     FileWriter writer = new FileWriter(file);
                     writer.write(new String(body));
 
-                    out_stream.write("HTTP/1.1 201 Created\r\n\r\n");
+                    out_stream.write("HTTP/1.1 201 Created\r\n");
+                    if(keepAlive==false){
+                      out_stream.write("Connection: close\r\n\r\n");
+                    }else{ out_stream.write("\r\n");}
                     out_stream.flush();
                     writer.close();
                     
