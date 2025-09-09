@@ -94,9 +94,9 @@ public class Main {
                           out_stream
                               .write("HTTP/1.1 200 OK\r\nContent-Encoding: " + subarr[1]
                                   + "\r\nContent-Type: text/plain\r\nContent-Length: " + l + "\r\n\r\n");
-                          //out_stream.write(compressed);
+                          out.write(compressed);
                           out_stream.flush();
-                          //out.flush();
+                          out.flush();
                         }
                       }
                       // else {
