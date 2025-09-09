@@ -1,18 +1,11 @@
 import java.io.BufferedReader;
-import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.io.OutputStream;
-import java.io.PrintStream;
 import java.io.PrintWriter;
 import java.net.ServerSocket;
 import java.net.Socket;
-import java.net.http.HttpRequest;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.Scanner;
 
 public class Main {
@@ -55,11 +48,11 @@ public class Main {
                 while (!((s = input_stream.readLine()).isEmpty())) {
 
                   if (s.startsWith("Accept-Encoding")) {
-                    comp = s.split(" ");
+                    comp = s.split(", ");
                     break;
                   }
                 }
-                
+
                 String[] url = uri.split("\\/");
                 String str = url[2];
                 int l = url[2].length();
@@ -69,14 +62,22 @@ public class Main {
                   if (comp != null) {
                     int m = 0;
                     for (int i = 0; i < comp.length; i++) {
-                      if (comp[i].equals("gzip,")) {
+                      if (comp[i].equals("gzip")) {
                         out_stream
                             .write("HTTP/1.1 200 OK\r\nContent-Encoding: " + comp[i].substring(0, 4)
                                 + "\r\nContent-Type: text/plain\r\nContent-Length: " + l + "\r\n\r\n" + str);
                         out_stream.flush();
                         m = i;
-                        System.out.println("comp[m]="+comp[m]);
+                        System.out.println("comp[m]=" + comp[m]);
                         break;
+                      } else if (comp[i].startsWith("Accept-Encoding:")) {
+                        String[] subarr = comp[i].split(" ");
+                        if (subarr[1].equals("gzip")) {
+                          out_stream
+                              .write("HTTP/1.1 200 OK\r\nContent-Encoding: " + subarr[1]
+                                  + "\r\nContent-Type: text/plain\r\nContent-Length: " + l + "\r\n\r\n" + str);
+                          out_stream.flush();
+                        }
                       }
                       // else {
                       // out_stream
@@ -86,7 +87,7 @@ public class Main {
                       // out_stream.flush();
                       // }
                     }
-                    if (!(comp[m].equals("gzip,"))) {
+                    if (!(comp[m].equals("gzip"))) {
                       out_stream
                           .write(
                               "HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\n\r\n");
