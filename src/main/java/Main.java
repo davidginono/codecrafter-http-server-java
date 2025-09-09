@@ -86,7 +86,7 @@ public class Main {
                       // out_stream.flush();
                       // }
                     }
-                    if (!(comp[m].equals("gzip"))) {
+                    if (!(comp[m].equals("gzip,"))) {
                       out_stream
                           .write(
                               "HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\n");
