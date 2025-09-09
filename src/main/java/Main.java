@@ -319,6 +319,8 @@ public class Main {
                 }
               }
             }
+            input_stream.close();
+            clientSocket.close();
           } catch (IOException e) {
 
             e.printStackTrace();
