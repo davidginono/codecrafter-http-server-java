@@ -59,7 +59,7 @@ public class Main {
                     break;
                   }
                 }
-                System.out.println("Cheking..");
+                
                 String[] url = uri.split("\\/");
                 String str = url[2];
                 int l = url[2].length();
@@ -75,6 +75,7 @@ public class Main {
                                 + "\r\nContent-Type: text/plain\r\nContent-Length: " + l + "\r\n\r\n" + str);
                         out_stream.flush();
                         m = i;
+                        System.out.println("comp[m]="+comp[m]);
                         break;
                       }
                       // else {
