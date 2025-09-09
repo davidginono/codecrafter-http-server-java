@@ -1,4 +1,6 @@
+import java.beans.Encoder;
 import java.io.BufferedReader;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -7,6 +9,7 @@ import java.io.PrintWriter;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.Scanner;
+import java.util.zip.GZIPOutputStream;
 
 public class Main {
   public static void main(String[] args) {
@@ -57,15 +60,21 @@ public class Main {
                 String str = url[2];
                 int l = url[2].length();
                 System.out.println("Cheking..");
-
+                byte[] compressed=null;
                 try {
                   if (comp != null) {
                     int m = 0;
                     for (int i = 0; i < comp.length; i++) {
                       if (comp[i].equals("gzip")) {
+                        //compression
+                        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+                        GZIPOutputStream gzpos = new GZIPOutputStream(baos);
+                        gzpos.write(str.getBytes());
+                        gzpos.finish();
+                        compressed=baos.toByteArray();
                         out_stream
                             .write("HTTP/1.1 200 OK\r\nContent-Encoding: " + comp[i].substring(0, 4)
-                                + "\r\nContent-Type: text/plain\r\nContent-Length: " + l + "\r\n\r\n" + str);
+                                + "\r\nContent-Type: text/plain\r\nContent-Length: " + compressed.length + "\r\n\r\n" + compressed);
                         out_stream.flush();
                         m = i;
                         System.out.println("comp[m]=" + comp[m]);
