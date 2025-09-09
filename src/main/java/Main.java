@@ -59,6 +59,7 @@ public class Main {
                     break;
                   }
                 }
+                System.out.println("Cheking..");
                 String[] url = uri.split("\\/");
                 String str = url[2];
                 int l = url[2].length();
