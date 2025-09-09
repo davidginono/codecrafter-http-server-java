@@ -8,6 +8,7 @@ import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.nio.charset.StandardCharsets;
 import java.util.Scanner;
 import java.util.zip.GZIPOutputStream;
 
@@ -69,7 +70,7 @@ public class Main {
                         //compression
                         ByteArrayOutputStream baos = new ByteArrayOutputStream();
                         GZIPOutputStream gzpos = new GZIPOutputStream(baos);
-                        gzpos.write(str.getBytes());
+                        gzpos.write(str.getBytes(StandardCharsets.UTF_8));
                         gzpos.finish();
                         compressed=baos.toByteArray();
                         out_stream
