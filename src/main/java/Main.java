@@ -23,14 +23,13 @@ public class Main {
 
     // Uncomment this block to pass the first stage
     //
-    try (ServerSocket serverSocket = new ServerSocket(4221)){
-      
+    try (ServerSocket serverSocket = new ServerSocket(4221)) {
+
       // Since the tester restarts your program quite often, setting SO_REUSEADDR
       // ensures that we don't run into 'Address already in use' errors
       serverSocket.setReuseAddress(true);
       while (true) {
         Socket clientSocket = serverSocket.accept(); // Wait for connection from client.
-      
 
         Runnable request = () -> {
 
@@ -41,7 +40,7 @@ public class Main {
             String[] message;
             String[] subs = null;
             String[] comp = null;
-            
+
             s = input_stream.readLine();
             // System.out.println("After whileloop: "+s);
             // if (s.isEmpty()) {
@@ -53,36 +52,40 @@ public class Main {
             String uri = subs[1];
             if (subs[0].equals("GET")) {
               if (uri.startsWith("/echo/")) {
-                while((s=input_stream.readLine())!=null){
-                  if(s.startsWith("Accept-Encoding")){
-                    comp=s.split(" ");
+                while ((s = input_stream.readLine()) != null) {
+
+                  if (s.startsWith("Accept-Encoding")) {
+                    comp = s.split(" ");
                     break;
                   }
                 }
                 String[] url = uri.split("\\/");
                 String str = url[2];
                 int l = url[2].length();
-                // out_stream
-                //     .write("HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: " + l + "\r\n\r\n" + str);
-                //   out_stream.flush();
-                //System.out.println("Cheking.."+comp[0]+"  "+comp[1]);
-                System.out.println("hearr");
-              if(comp !=null){
-                if(comp[1].equals("gzip")){
-                  out_stream
-                    .write("HTTP/1.1 200 OK\r\nContent-Encoding: "+comp[1]+"\r\nContent-Type: text/plain\r\nContent-Length: " + l + "\r\n\r\n" + str);
-                  out_stream.flush();
-                }else{
-                  out_stream
-                    .write("HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: " + l + "\r\n\r\n" + str);
-                  out_stream.flush();
+                // System.out.println("Cheking.."+comp[0]+" "+comp[1]);
+                try {
+                  if (comp != null) {
+                    if (comp[1].equals("gzip")) {
+                      out_stream
+                          .write("HTTP/1.1 200 OK\r\nContent-Encoding: " + comp[1]
+                              + "\r\nContent-Type: text/plain\r\nContent-Length: " + l + "\r\n\r\n" + str);
+                      out_stream.flush();
+                    } else {
+                      out_stream
+                          .write(
+                              "HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: " + l + "\r\n\r\n" + str);
+                      out_stream.flush();
+                    }
+                  } else {
+                    out_stream
+                        .write(
+                            "HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: " + l + "\r\n\r\n" + str);
+                    out_stream.flush();
+                  }
+
+                } catch (NullPointerException e) {
+                  System.out.println("A null pointer exception occured!");
                 }
-              }else{
-                System.out.println("hhhhh");
-                out_stream
-                    .write("HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: " + l + "\r\n\r\n" + str);
-                  out_stream.flush();
-              }
 
               } else if (uri.startsWith("/files/")) {
                 String[] url = uri.split("\\/");
@@ -124,7 +127,6 @@ public class Main {
                         .write(
                             "HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: " + l + "\r\n\r\n" + str);
                     out_stream.flush();
-                  
                     break;
                   } else {
                     continue;
@@ -143,27 +145,25 @@ public class Main {
                 File file = new File(args[1], fname);
                 int contentLength = 0;
 
-                if(file.createNewFile()){
+                if (file.createNewFile()) {
 
-                  
-                  while(!((s=input_stream.readLine()).isEmpty())){
-                     if (s.toLowerCase().startsWith("content-length:")) {
-                       contentLength = Integer.parseInt(s.split(":")[1].trim());
-                   }
-                    //System.out.println("look at dis..."+s);
+                  while (!((s = input_stream.readLine()).isEmpty())) {
+                    if (s.toLowerCase().startsWith("content-length:")) {
+                      contentLength = Integer.parseInt(s.split(":")[1].trim());
+                    }
+                    // System.out.println("look at dis..."+s);
 
                   }
-                char[] body = new char[contentLength];
-                input_stream.read(body, 0, contentLength);
-                  
-                FileWriter writer = new FileWriter(file);
-                writer.write(new String(body));
-                     
-                     
+                  char[] body = new char[contentLength];
+                  input_stream.read(body, 0, contentLength);
+
+                  FileWriter writer = new FileWriter(file);
+                  writer.write(new String(body));
+
                   out_stream.write("HTTP/1.1 201 Created\r\n\r\n");
                   out_stream.flush();
                   writer.close();
-                  System.out.println("The next read  "+ body);
+                  System.out.println("The next read  " + body);
 
                 }
               }
