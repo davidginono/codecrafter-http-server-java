@@ -69,9 +69,9 @@ public class Main {
                   if (comp != null) {
                     int m = 0;
                     for (int i = 0; i < comp.length; i++) {
-                      if (comp[i].equals("gzip")) {
+                      if (comp[i].equals("gzip,")) {
                         out_stream
-                            .write("HTTP/1.1 200 OK\r\nContent-Encoding: " + comp[i]
+                            .write("HTTP/1.1 200 OK\r\nContent-Encoding: " + comp[i].substring(0, 3)
                                 + "\r\nContent-Type: text/plain\r\nContent-Length: " + l + "\r\n\r\n" + str);
                         out_stream.flush();
                         m = i;
