@@ -86,15 +86,15 @@ public class Main {
                         System.out.println("The compressed and the string str="+str);
                         System.out.println(compressed);
                         
-                        out.write(compressed);
-                        out.flush();
+                        
+                        
                         String[] subarr = comp[i].split(" ");
                         if (subarr[1].equals("gzip")) {
                           out_stream
                               .write("HTTP/1.1 200 OK\r\nContent-Encoding: " + subarr[1]
                                   + "\r\nContent-Type: text/plain\r\nContent-Length: " + l + "\r\n\r\n");
-                          out_stream.flush();
                           out.write(compressed);
+                          out_stream.flush();
                           out.flush();
                         }
                       }
