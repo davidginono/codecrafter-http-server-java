@@ -62,7 +62,7 @@ public class Main {
                 String[] url = uri.split("\\/");
                 String str = url[2];
                 int l = url[2].length();
-                // System.out.println("Cheking.."+comp[0]+" "+comp[1]);
+               System.out.println("Cheking..");
                 try {
                   if (comp != null) {
                     if (comp[1].equals("gzip")) {
