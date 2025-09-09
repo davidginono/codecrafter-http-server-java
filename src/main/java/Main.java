@@ -70,7 +70,29 @@ public class Main {
                     int m = 0;
                     for (int i = 0; i < comp.length; i++) {
                       if (comp[i].equals("gzip")) {
-                                          
+                          //compression
+                        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+                        GZIPOutputStream gzpos = new GZIPOutputStream(baos);
+                        gzpos.write(str.getBytes(StandardCharsets.UTF_8));
+                        gzpos.finish();
+                        compressed = baos.toByteArray();
+                        l = compressed.length;
+                        System.out.println("The compressed and the string str="+str);
+                        System.out.println(compressed);
+                        
+                        PrintWriter outs = new PrintWriter(out, true, StandardCharsets.UTF_8);
+                          outs.print("HTTP/1.1 200 OK\r\n");
+                          outs.print("Content-Encoding: gzip\r\n");
+                          outs.print("Content-Type: text/plain\r\n");
+                          outs.print("Content-Length: " + compressed.length + "\r\n");
+                          outs.print("\r\n"); // End of headers
+                          outs.flush(); // Flushing the headers before writing the body
+                      
+                          // 3. Write the binary body directly to the raw OutputStream
+                          out.write(compressed);
+                          out.flush();
+                        
+                        String[] subarr = comp[i].split(" ");                
                         System.out.println("compresseds length"+ l);
 
                         m = i;
