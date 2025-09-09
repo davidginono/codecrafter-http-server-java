@@ -64,17 +64,31 @@ public class Main {
                 String str = url[2];
                 int l = url[2].length();
                 System.out.println("Cheking..");
+
                 try {
                   if (comp != null) {
-                    if (comp[1].equals("gzip")) {
-                      out_stream
-                          .write("HTTP/1.1 200 OK\r\nContent-Encoding: " + comp[1]
-                              + "\r\nContent-Type: text/plain\r\nContent-Length: " + l + "\r\n\r\n" + str);
-                      out_stream.flush();
-                    } else {
+                    int m = 0;
+                    for (int i = 0; i < comp.length; i++) {
+                      if (comp[i].equals("gzip")) {
+                        out_stream
+                            .write("HTTP/1.1 200 OK\r\nContent-Encoding: " + comp[i]
+                                + "\r\nContent-Type: text/plain\r\nContent-Length: " + l + "\r\n\r\n" + str);
+                        out_stream.flush();
+                        m = i;
+                        break;
+                      }
+                      // else {
+                      // out_stream
+                      // .write(
+                      // "HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: " + l +
+                      // "\r\n\r\n" + str);
+                      // out_stream.flush();
+                      // }
+                    }
+                    if (!(comp[m].equals("gzip"))) {
                       out_stream
                           .write(
-                              "HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: " + l + "\r\n\r\n" + str);
+                              "HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\n");
                       out_stream.flush();
                     }
                   } else {
