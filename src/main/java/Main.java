@@ -62,7 +62,7 @@ public class Main {
                 String[] url = uri.split("\\/");
                 String str = url[2];
                 int l = url[2].length();
-                System.out.println("Cheking..");
+                System.out.println("Checking..");
                 byte[] compressed = null;
                 try {
                   if (comp != null) {
@@ -76,6 +76,8 @@ public class Main {
                         gzpos.finish();
                         compressed = baos.toByteArray();
                         l = compressed.length;
+                        System.out.println("The compressed and the string str="+str);
+                        System.out.println(compressed);
                         String headers = "HTTP/1.1 200 OK\r\n"
                             + "Content-Encoding: gzip\r\n"
                             + "Content-Type: text/plain\r\n"
@@ -85,6 +87,7 @@ public class Main {
                         out.write(compressed);
                         out_stream.flush();
                         out.flush();
+                        System.out.println("compresseds length"+ l);
                         m = i;
                         System.out.println("comp[m]=" + comp[m]);
                         break;
