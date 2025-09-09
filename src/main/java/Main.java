@@ -113,6 +113,7 @@ public class Main {
                         .write(
                             "HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: " + l + "\r\n\r\n" + str);
                     out_stream.flush();
+                    input_stream.close();
                     break;
                   } else {
                     continue;
