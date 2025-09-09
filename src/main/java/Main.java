@@ -69,7 +69,14 @@ public class Main {
                     int m = 0;
                     for (int i = 0; i < comp.length; i++) {
                       if (comp[i].equals("gzip")) {
-                        // compression
+                                          
+                        System.out.println("compresseds length"+ l);
+
+                        m = i;
+                        System.out.println("comp[m]=" + comp[m]);
+                        break;
+                      } else if (comp[i].startsWith("Accept-Encoding:")) {
+                        //compression
                         ByteArrayOutputStream baos = new ByteArrayOutputStream();
                         GZIPOutputStream gzpos = new GZIPOutputStream(baos);
                         gzpos.write(str.getBytes(StandardCharsets.UTF_8));
@@ -78,26 +85,17 @@ public class Main {
                         l = compressed.length;
                         System.out.println("The compressed and the string str="+str);
                         System.out.println(compressed);
-                        String headers = "HTTP/1.1 200 OK\r\n"
-                            + "Content-Encoding: gzip\r\n"
-                            + "Content-Type: text/plain\r\n"
-                            + "Content-Length: " + l+ "\r\n\r\n";
-                        out_stream
-                            .write(headers);
+                        
                         out.write(compressed);
-                        out_stream.flush();
                         out.flush();
-                        System.out.println("compresseds length"+ l);
-                        m = i;
-                        System.out.println("comp[m]=" + comp[m]);
-                        break;
-                      } else if (comp[i].startsWith("Accept-Encoding:")) {
                         String[] subarr = comp[i].split(" ");
                         if (subarr[1].equals("gzip")) {
                           out_stream
                               .write("HTTP/1.1 200 OK\r\nContent-Encoding: " + subarr[1]
-                                  + "\r\nContent-Type: text/plain\r\nContent-Length: " + l + "\r\n\r\n" + str);
+                                  + "\r\nContent-Type: text/plain\r\nContent-Length: " + l + "\r\n\r\n");
                           out_stream.flush();
+                          out.write(compressed);
+                          out.flush();
                         }
                       }
                       // else {
