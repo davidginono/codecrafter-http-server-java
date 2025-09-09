@@ -33,8 +33,9 @@ public class Main {
 
           try {
             BufferedReader input_stream = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
-            PrintWriter out_stream = new PrintWriter(clientSocket.getOutputStream());
             OutputStream out = clientSocket.getOutputStream();
+            PrintWriter out_stream = new PrintWriter(out);
+        
             String s;
             String[] message;
             String[] subs = null;
@@ -93,9 +94,9 @@ public class Main {
                           out_stream
                               .write("HTTP/1.1 200 OK\r\nContent-Encoding: " + subarr[1]
                                   + "\r\nContent-Type: text/plain\r\nContent-Length: " + l + "\r\n\r\n");
-                          out.write(compressed);
+                          //out_stream.write(compressed);
                           out_stream.flush();
-                          out.flush();
+                          //out.flush();
                         }
                       }
                       // else {
