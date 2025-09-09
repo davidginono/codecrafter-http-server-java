@@ -53,8 +53,8 @@ public class Main {
             String uri = subs[1];
             if (subs[0].equals("GET")) {
               if (uri.startsWith("/echo/")) {
-                while(true){
-                  if((s=input_stream.readLine()).startsWith("Accept-Encoding")){
+                while((s=input_stream.readLine())!=null){
+                  if(s.startsWith("Accept-Encoding")){
                     comp=s.split(" ");
                     break;
                   }
