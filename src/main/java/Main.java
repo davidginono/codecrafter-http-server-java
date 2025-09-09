@@ -5,6 +5,7 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.io.OutputStream;
 import java.io.PrintWriter;
 import java.net.ServerSocket;
 import java.net.Socket;
@@ -33,6 +34,7 @@ public class Main {
           try {
             BufferedReader input_stream = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
             PrintWriter out_stream = new PrintWriter(clientSocket.getOutputStream());
+            OutputStream out = clientSocket.getOutputStream();
             String s;
             String[] message;
             String[] subs = null;
@@ -61,22 +63,28 @@ public class Main {
                 String str = url[2];
                 int l = url[2].length();
                 System.out.println("Cheking..");
-                byte[] compressed=null;
+                byte[] compressed = null;
                 try {
                   if (comp != null) {
                     int m = 0;
                     for (int i = 0; i < comp.length; i++) {
                       if (comp[i].equals("gzip")) {
-                        //compression
+                        // compression
                         ByteArrayOutputStream baos = new ByteArrayOutputStream();
                         GZIPOutputStream gzpos = new GZIPOutputStream(baos);
                         gzpos.write(str.getBytes(StandardCharsets.UTF_8));
                         gzpos.finish();
-                        compressed=baos.toByteArray();
+                        compressed = baos.toByteArray();
+                        l = compressed.length;
+                        String headers = "HTTP/1.1 200 OK\r\n"
+                            + "Content-Encoding: gzip\r\n"
+                            + "Content-Type: text/plain\r\n"
+                            + "Content-Length: " + l+ "\r\n\r\n";
                         out_stream
-                            .write("HTTP/1.1 200 OK\r\nContent-Encoding: " + comp[i].substring(0, 4)
-                                + "\r\nContent-Type: text/plain\r\nContent-Length: " + compressed.length + "\r\n\r\n" + compressed);
+                            .write(headers);
+                        out.write(compressed);
                         out_stream.flush();
+                        out.flush();
                         m = i;
                         System.out.println("comp[m]=" + comp[m]);
                         break;
